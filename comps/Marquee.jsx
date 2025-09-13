@@ -4,16 +4,19 @@ import { memo } from "react";
 
 const Marquee = ({ products }) => {
   console.log("marquee");
+    
   return (
-    <div className=" mt-20">
-      <h1 className=" text-center text-secondary text-xl font-extrabold">
+    <div className="mt-20">
+      <h1 className="text-center text-secondary text-xl font-extrabold">
         You may also like
       </h1>
 
-      <section className=" mt-10 relative h-52 sm:h-96  w-full  overflow-hidden">
-        <div className={`flex  justify-center`}>
-          {products.map((product) => (
-            <Products gap={"mr-5"} key={product._id} products={product} />
+      <section className="mt-10 relative h-52 sm:h-96 w-full overflow-hidden">
+        <div className={`flex ${styles.marqueeContainer}`}>
+          {products.map((product, index) => (
+            <div key={`${product._id}-${index}`} className="flex-shrink-0">
+              <Products gap={"mr-5"} key={product._id} products={product} />
+            </div>
           ))}
         </div>
       </section>

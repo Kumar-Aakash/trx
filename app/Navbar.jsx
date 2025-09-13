@@ -39,6 +39,10 @@ const Navbar = () => {
       </h3>
 
       <div className="flex gap-4 items-center">
+        <div className="text-secondary font-medium text-sm sm:text-base">
+          <span className="font-semibold">Aakash from TechTose</span>
+        </div>
+        
         <svg
           onClick={notify}
           className="h-6 w-6 text-lightGray
